@@ -3,6 +3,11 @@
 // 11/20/24
 // Use a vector to manage favorite candies
 
+// TODO: add your ID header here
+// Your name
+// Date
+// One-line summary of changes made to the code
+
 #include <iostream>
 #include <vector>
 #include <algorithm> // For std::find and std::remove
@@ -11,7 +16,7 @@ using namespace std;
 
 // Function prototypes
 void addCandy(vector<string>& candies);
-void displayCandies(/* TODO: Declare the parameter to hold the candies vector */);
+void displayCandies(/* TODO: Declare the parameter for the candies vector */);
 void searchCandy(const vector<string>& candies);
 void removeCandy(vector<string>& candies);
 
@@ -65,7 +70,7 @@ void addCandy(vector<string>& candies) {
 }
 
 // Function to display all candies
-void displayCandies(/* TODO: Declare the parameter to hold the candies vector */) {
+void displayCandies(/* TODO: Declare the parameter for the candies vector */) {
     if (candies.empty()) {
         cout << "No candies to display.\n";
         return;
