@@ -3,25 +3,25 @@
 // 11/20/24
 // Use a vector to manage favorite candies
 
-// TODO: add your ID header here
-// Your name
-// Date
-// One-line summary of changes made to the code
+// Marcelo Orellana
+// 12/09/2026
+// Declared the candies vector and implemented add, display, search, and remove
 
 #include <iostream>
 #include <vector>
+#include <string>
 #include <algorithm> // For std::find and std::remove
 
 using namespace std;
 
 // Function prototypes
 void addCandy(vector<string>& candies);
-void displayCandies(/* TODO: Declare the parameter for the candies vector */);
+void displayCandies(const vector<string>& candies);
 void searchCandy(const vector<string>& candies);
 void removeCandy(vector<string>& candies);
 
 int main() {
-    // TODO: Declare a vector named candies to store favorite candies.
+    vector<string> candies;
     int choice;
 
     do {
@@ -38,16 +38,16 @@ int main() {
 
         switch (choice) {
             case 1:
-                // TODO: Call the function to add a candy.
+                addCandy(candies);
                 break;
             case 2:
                 displayCandies(candies);
                 break;
             case 3:
-                // TODO: Call the function to search for a candy.
+                searchCandy(candies);
                 break;
             case 4:
-                // TODO: Call the function to remove a candy.
+                removeCandy(candies);
                 break;
             case 5:
                 cout << "Exiting the program. Goodbye!\n";
@@ -65,18 +65,21 @@ void addCandy(vector<string>& candies) {
     string candy;
     cout << "Enter the name of your favorite candy to add: ";
     getline(cin, candy);
-    // TODO: Add the candy to the vector.
+    candies.push_back(candy);
     cout << "Candy added successfully.\n";
 }
 
 // Function to display all candies
-void displayCandies(/* TODO: Declare the parameter for the candies vector */) {
+void displayCandies(const vector<string>& candies) {
     if (candies.empty()) {
         cout << "No candies to display.\n";
         return;
     }
     cout << "Favorite Candies: ";
-    // TODO: Loop through the vector and display each candy.
+    for (size_t i = 0; i < candies.size(); i++) {
+        if (i > 0) cout << ", ";
+        cout << candies[i];
+    }
     cout << endl;
 }
 
@@ -90,8 +93,7 @@ void searchCandy(const vector<string>& candies) {
     cout << "Enter the name of the candy to search for: ";
     getline(cin, candyToSearch);
 
-    // TODO: Search for the candy in the vector.
-    if (true) { // Replace with appropriate condition
+    if (find(candies.begin(), candies.end(), candyToSearch) != candies.end()) {
         cout << candyToSearch << " is in your list of favorite candies.\n";
     } else {
         cout << candyToSearch << " is not in your list.\n";
@@ -108,8 +110,9 @@ void removeCandy(vector<string>& candies) {
     cout << "Enter the name of the candy to remove: ";
     getline(cin, candyToRemove);
 
-    // TODO: Remove the candy from the vector if it exists.
-    if (true) { // Replace with appropriate condition
+    auto it = find(candies.begin(), candies.end(), candyToRemove);
+    if (it != candies.end()) {
+        candies.erase(it);
         cout << "Candy removed successfully.\n";
     } else {
         cout << "Candy not found in the list.\n";
